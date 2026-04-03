@@ -22,6 +22,12 @@ path = "src/bin/bargraph_example.rs"
 test = false
 bench = false
 
+[[bin]]
+name = "gamepad_example"
+path = "src/bin/gamepad_example.rs"
+test = false
+bench = false
+
 [dependencies]
 cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
 cortex-m-rt = "0.7.5"

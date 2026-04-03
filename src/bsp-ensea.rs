@@ -54,6 +54,19 @@ pub struct GamepadPins<'d> {
     pub btn_center_pc5: Peri<'d, AnyPin>,
 }
 
+impl<'d> GamepadPins<'d> {
+    #[must_use]
+    pub fn into_array(self) -> [Peri<'d, AnyPin>; 5] {
+        [
+            self.btn_top_pc8,
+            self.btn_bottom_pb11,
+            self.btn_right_pc9,
+            self.btn_left_pc6,
+            self.btn_center_pc5,
+        ]
+    }
+}
+
 pub struct MagnetometerPins<'d> {
     pub status_pc1: Peri<'d, AnyPin>,
     pub int_pb0: Peri<'d, AnyPin>,
@@ -106,6 +119,7 @@ pub struct ExpansionConnectorPins<'d> {
 
 pub struct Board<'d> {
     pub bargraph_pins: BargraphPins<'d>,
+    pub gamepad_pins: GamepadPins<'d>,
 
     _phantom: core::marker::PhantomData<&'d ()>,
 }
@@ -123,6 +137,13 @@ impl Board<'_> {
                 led2_pa8:  p.PA8.into(),
                 led1_pb2:  p.PB2.into(),
                 led0_pc7:  p.PC7.into(),
+            },
+            gamepad_pins: GamepadPins {
+                btn_top_pc8: p.PC8.into(),
+                btn_bottom_pb11: p.PB11.into(),
+                btn_right_pc9: p.PC9.into(),
+                btn_left_pc6: p.PC6.into(),
+                btn_center_pc5: p.PC5.into(),
             },
             _phantom: core::marker::PhantomData,
         }
